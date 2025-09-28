@@ -19,4 +19,6 @@ class BaseModel(Model):
     updated_at = CharField()
 
 
-db.create_tables([BaseModel])
+def init_db():
+    db.connect()
+    db.create_tables([BaseModel])

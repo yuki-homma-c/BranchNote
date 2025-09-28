@@ -1,4 +1,8 @@
 import pyxel
+import sys
+
+sys.path.append("./temp")
+from register import init_db
 
 
 class BranchNoteApp:
@@ -48,4 +52,5 @@ class BranchNoteApp:
 
 
 if __name__ == "__main__":
+    init_db()
     BranchNoteApp()
