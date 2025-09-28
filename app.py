@@ -1,31 +1,56 @@
 import pyxel
+import sys
 
-WIN_W, WIN_H = 560, 520
-SPR_W, SPR_H = 256, 256
-
-PLAYER_X = 8
-PLAYER_Y = WIN_H - SPR_H
-
-pyxel.init(WIN_W, WIN_H, title="our manual")
-
-bg_img = pyxel.Image(WIN_W, WIN_H)
-bg_img.load(0, 0, "assets/background.png")
-
-cla_img = pyxel.Image(SPR_W, SPR_H)
-cla_img.load(0, 0, "assets/claris_ref_256.png")
+sys.path.append("./temp")
+from register import init_db
 
 
-def update():
-    if pyxel.btnp(pyxel.KEY_Q):
-        pyxel.quit()
+class BranchNoteApp:
+    WIN_W, WIN_H = 560, 520
+    SPR_W, SPR_H = 256, 256
+    PLAYER_X = 8
+    PLAYER_Y = WIN_H - SPR_H
+
+    def __init__(
+        self,
+        title: str = "BranchNote",
+        bg_path: str = "assets/background.png",
+        sprite_path: str = "assets/character_icon_256x256.png",
+        colkey="auto",
+    ):
+        pyxel.init(self.WIN_W, self.WIN_H, title=title)
+
+        self.bg_img = pyxel.Image(self.WIN_W, self.WIN_H)
+        self.bg_img.load(0, 0, bg_path)
+
+        self.cla_img = pyxel.Image(self.SPR_W, self.SPR_H)
+        self.cla_img.load(0, 0, sprite_path)
+
+        self.sprite_key = self.cla_img.pget(0, 0)
+
+        pyxel.run(self.update, self.draw)
+
+    def update(self):
+        if pyxel.btnp(pyxel.KEY_Q):
+            pyxel.quit()
+
+    def draw(self):
+        pyxel.cls(0)
+        # 背景
+        pyxel.blt(0, 0, self.bg_img, 0, 0, self.WIN_W, self.WIN_H, None)
+        # キャラクター
+        pyxel.blt(
+            self.PLAYER_X,
+            self.PLAYER_Y,
+            self.cla_img,
+            0,
+            0,
+            self.SPR_W,
+            self.SPR_H,
+            self.sprite_key,
+        )
 
 
-def draw():
-    pyxel.cls(0)
-
-    pyxel.blt(0, 0, bg_img, 0, 0, WIN_W, WIN_H, None)
-
-    pyxel.blt(PLAYER_X, PLAYER_Y, cla_img, 0, 0, SPR_W, SPR_H, 16)
-
-
-pyxel.run(update, draw)
+if __name__ == "__main__":
+    init_db()
+    BranchNoteApp()
