@@ -10,10 +10,6 @@ def create_manual(
     tags: list[str] = None,
     nodes: dict = None,
 ):
-    """
-    新しいマニュアルを登録する関数
-    """
-
     if tags is None:
         tags = []
     if nodes is None:
