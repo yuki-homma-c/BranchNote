@@ -16,7 +16,6 @@ class BranchNoteApp:
         title: str = "BranchNote",
         bg_path: str = "assets/background.png",
         sprite_path: str = "assets/character_icon_256x256.png",
-        colkey="auto",
     ):
         pyxel.init(self.WIN_W, self.WIN_H, title=title)
 
