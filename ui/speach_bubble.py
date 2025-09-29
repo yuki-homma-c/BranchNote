@@ -4,7 +4,7 @@ import PyxelUniversalFont as puf
 
 class SpeechBubble:
     def __init__(self, x=280, y=20, w=250, h=480, text="ごきげんよう！"):
-        self.font = puf.Writer("../assetes/ipaexg.ttf")
+        self.font = puf.Writer("IPA_PGothic.ttf")
         self.x, self.y, self.w, self.h = x, y, w, h
         self.text = text
 
@@ -15,10 +15,11 @@ class SpeechBubble:
         pyxel.rect(self.x, self.y, self.w, self.h, pyxel.COLOR_WHITE)
         pyxel.rectb(self.x, self.y, self.w, self.h, pyxel.COLOR_BLACK)
         self.font.draw(
-            self.x + 8,
-            self.y + 12,
-            self.text,
-            pyxel.COLOR_BLACK,
+            x=self.x + 8,
+            y=self.y + 12,
+            text=self.text,
+            font_size=28,
+            font_color=pyxel.COLOR_BLACK,
         )
 
 
