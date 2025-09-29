@@ -7,6 +7,7 @@ from register import init_db
 sys.path.append("./ui")
 from speach_bubble import *
 
+
 class BranchNoteApp:
     WIN_W, WIN_H = 560, 520
     SPR_W, SPR_H = 256, 256
@@ -20,6 +21,7 @@ class BranchNoteApp:
         sprite_path: str = "assets/character_icon_256x256.png",
     ):
         pyxel.init(self.WIN_W, self.WIN_H, title=title)
+        pyxel.mouse(True)
 
         self.bg_img = pyxel.Image(self.WIN_W, self.WIN_H)
         self.bg_img.load(0, 0, bg_path)
