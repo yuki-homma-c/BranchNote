@@ -5,8 +5,7 @@ sys.path.append("./temp")
 from register import init_db
 
 sys.path.append("./ui")
-from speach_bubble import SpeechBubble, CommandBubble
-
+from speach_bubble import *
 
 class BranchNoteApp:
     WIN_W, WIN_H = 560, 520
