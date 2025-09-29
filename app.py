@@ -4,6 +4,9 @@ import sys
 sys.path.append("./temp")
 from register import init_db
 
+sys.path.append("./ui")
+from speach_bubble import SpeechBubble, CommandBubble
+
 
 class BranchNoteApp:
     WIN_W, WIN_H = 560, 520
@@ -27,6 +30,9 @@ class BranchNoteApp:
 
         self.sprite_key = self.cla_img.pget(0, 0)
 
+        self.bubble = SpeechBubble()
+        self.command_bubble = CommandBubble()
+
         pyxel.run(self.update, self.draw)
 
     def update(self):
@@ -48,6 +54,9 @@ class BranchNoteApp:
             self.SPR_H,
             self.sprite_key,
         )
+
+        self.bubble.draw()
+        self.command_bubble.draw()
 
 
 if __name__ == "__main__":
