@@ -1,8 +1,10 @@
 import pyxel
 import sys
+import threading
 
 sys.path.append("./temp")
 from register import init_db
+from foreground import foreground_window
 
 sys.path.append("./ui")
 from speach_bubble import *
@@ -21,6 +23,9 @@ class BranchNoteApp:
         sprite_path: str = "assets/character_icon_256x256.png",
     ):
         pyxel.init(self.WIN_W, self.WIN_H, title=title)
+        threading.Thread(
+            target=foreground_window(), args=(title,), daemon=True
+        ).start()
         pyxel.mouse(True)
 
         self.bg_img = pyxel.Image(self.WIN_W, self.WIN_H)
