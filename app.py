@@ -1,14 +1,10 @@
 import pyxel
 import sys
 import threading
-
-sys.path.append("./temp")
-from register import init_db
-from foreground import foreground_window
-
-sys.path.append("./ui")
-from speach_bubble import *
-
+from temp.foreground import *
+from temp.register import init_db
+from ui.speach_bubble import CommandBubble, SpeechBubble
+from ui.text_field import text_field
 
 class BranchNoteApp:
     WIN_W, WIN_H = 560, 520
@@ -24,7 +20,7 @@ class BranchNoteApp:
     ):
         pyxel.init(self.WIN_W, self.WIN_H, title=title)
         threading.Thread(
-            target=foreground_window(), args=(title,), daemon=True
+            target=keep_topmost_when_not_minimized, args=(title,), daemon=True
         ).start()
         pyxel.mouse(True)
 
@@ -44,6 +40,8 @@ class BranchNoteApp:
     def update(self):
         if pyxel.btnp(pyxel.KEY_Q):
             pyxel.quit()
+        if pyxel.btnp(pyxel.KEY_A):
+            text_field()
 
     def draw(self):
         pyxel.cls(0)

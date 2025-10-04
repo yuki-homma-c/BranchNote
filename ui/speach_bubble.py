@@ -63,7 +63,7 @@ class CommandBubble(SpeechBubble):
         y=40,
         w=200,
         h=80,
-        text="Q:終了 A:登録\nZ:決定\nX:戻る",
+        text=" A:登録   Z:決定   X:戻る\n       Q:終了",
         font_size=16,
     ):
         super().__init__(x, y, w, h, text, font_size)
