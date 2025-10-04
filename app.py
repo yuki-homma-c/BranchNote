@@ -1,10 +1,11 @@
 import pyxel
-import sys
 import threading
+import random
 from temp.foreground import *
 from temp.register import init_db
 from ui.speach_bubble import CommandBubble, SpeechBubble
 from ui.text_field import text_field
+
 
 class BranchNoteApp:
     WIN_W, WIN_H = 560, 520
@@ -12,12 +13,16 @@ class BranchNoteApp:
     PLAYER_X = 8
     PLAYER_Y = WIN_H - SPR_H
 
+    ASSETS = ["assets/think256256.png", "assets/default256256.png"]
+
     def __init__(
         self,
         title: str = "BranchNote",
         bg_path: str = "assets/background.png",
-        sprite_path: str = "assets/character_icon_256x256.png",
+        sprite_path: str | None = None,
     ):
+        if sprite_path is None:
+            sprite_path = random.choice(self.ASSETS)
         pyxel.init(self.WIN_W, self.WIN_H, title=title)
         threading.Thread(
             target=keep_topmost_when_not_minimized, args=(title,), daemon=True
@@ -30,7 +35,7 @@ class BranchNoteApp:
         self.cla_img = pyxel.Image(self.SPR_W, self.SPR_H)
         self.cla_img.load(0, 0, sprite_path)
 
-        self.sprite_key = self.cla_img.pget(0, 0)
+        self.sprite_key = self.cla_img.pget(1, 1)
 
         self.bubble = SpeechBubble()
         self.command_bubble = CommandBubble()
@@ -48,6 +53,7 @@ class BranchNoteApp:
         # 背景
         pyxel.blt(0, 0, self.bg_img, 0, 0, self.WIN_W, self.WIN_H, None)
         # キャラクター
+
         pyxel.blt(
             self.PLAYER_X,
             self.PLAYER_Y,
